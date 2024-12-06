@@ -1,4 +1,4 @@
-# Setting up Mike Force + Paradigm with GitHub Desktop 1/2
+# Setting up Mike Force with GitHub Desktop
 
 This sets up your local/personal mission build so that
 1. You can edit the mission in the editor
