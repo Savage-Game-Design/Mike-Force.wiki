@@ -4,7 +4,7 @@ The Mike Force workshop scenarios are not editable. To be able to create your ow
 - [PBO Unpacking](#pbo-unpacking)
 - [No_PBO zip file](#no-pbo-zip-file)
 
-# Via GitHub Desktop
+# GitHub Desktop
 
 This sets up your local/personal mission build so that
 1. You can edit the mission in the editor
