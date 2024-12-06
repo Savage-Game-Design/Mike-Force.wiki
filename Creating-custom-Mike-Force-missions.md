@@ -2,7 +2,7 @@ The Mike Force workshop scenarios are not editable. To be able to create your ow
 
 - [GitHub Desktop](#github-desktop)
 - [PBO Unpacking](#pbo-unpacking)
-- [No_PBO zip file](#no-pbo-zip-file)
+- [No_PBO zip file](#no_pbo-zip-file)
 
 # GitHub Desktop
 
