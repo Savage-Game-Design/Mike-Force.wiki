@@ -11,7 +11,8 @@ some of these may be helpful for people who run their own servers too.
 * [vehicle spawn points](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#vehicle-spawn-points)
 
 ----
-### misc
+
+## misc
 
 Disable player damage
 ```sqf
@@ -39,8 +40,7 @@ change player team
 [player, "MikeForce"] call vn_mf_fnc_force_team_change
 ```
 
-----
-### ai
+## ai
 
 Disable AI unit spawning (set AI count to zero, default is 80).
 ```sqf
@@ -109,8 +109,7 @@ change priority radius for AI objectives (more AI spawn the closer the players g
 para_s_ai_obj_priority_radii = [300,400,500,700,para_s_ai_obj_activation_radius];
 ```
 
-----
-### building
+## building
 
 Get more sandbags when testing buildings
 ```sqf
@@ -131,8 +130,7 @@ _supplySource setVariable ["para_g_current_supplies", _maxCapacity, true];
 [cursorTarget] call para_s_fnc_building_functional_update;
 ```
 
-----
-### zone tasks
+## zone tasks
 
 Force completion of current task for a specific zone (i.e. capture/counterattack)
 ```sqf
@@ -146,8 +144,8 @@ Force completion of current task for all active zones (i.e. capture/counterattac
 ```sqf
 {[_y get "currentTask", 'SUCCEEDED'] call vn_mf_fnc_task_complete} forEach mf_s_dir_activeZones; 
 ```
-----
-### DB persistence wipe
+
+## DB persistence wipe
 
 force end mission and wipe persistence database (reset whole mission to a fresh state -- useful when testing things related to ranks/zone progression etc)
 ```sqf
@@ -159,8 +157,8 @@ alternatively this can be used to wipe the persistence database, but changes may
 ["CLEAR"] call para_s_fnc_profile_db;
 ["SAVE"] call para_s_fnc_profile_db;
 ```
-----
-### map markers
+
+## map markers
 
 see map markers while in the mission, including: site markers; editor blocked areas; zone connectors etc.
 ```sqf
@@ -178,8 +176,8 @@ allMapMarkers select {
     && (_x find "artillery" isEqualTo -1)
 } apply {_x setMarkerAlpha 1.0}
 ```
-----
-### sites
+
+## sites
 
 get a list of all the background site objects across the whole terrain (these are *not* the objects at the sites, but a special hidden simple object used to track the site's state)
 ```sqf
@@ -202,8 +200,8 @@ force teardown of all the sites within 100m of the player (delete the site)
     select {_x inArea [player, 100, 100, 0, false]}
     apply {[_x] call vn_mf_fnc_sites_teardown_site}
 ```
-----
-### vehicle spawn points
+
+## vehicle spawn points
 
 get ID numbers of all vehicle spawners waiting in respawn queue
 ```sqf
