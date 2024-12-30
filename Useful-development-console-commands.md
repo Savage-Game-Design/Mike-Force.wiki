@@ -1,3 +1,5 @@
+### misc
+
 Disable player damage
 ```sqf
 player allowDamage false
@@ -19,6 +21,13 @@ Get more sandbags when testing buildings
 for "_i" from 0 to 50 do {player addItemToBackpack "vn_prop_fort_mag"};
 ```
 
+set player to have maximum possible rank points
+```sqf
+[[player], "rank", 99999] call vn_mf_fnc_change_player_stat
+```
+
+### zone tasks
+
 Force completion of current task for a specific zone (i.e. capture/counterattack)
 ```sqf
 // zone names are formatted like this 'zone_ba_ria'
@@ -32,6 +41,8 @@ Force completion of current task for all active zones (i.e. capture/counterattac
 {[_y get "currentTask", 'SUCCEEDED'] call vn_mf_fnc_task_complete} forEach mf_s_dir_activeZones; 
 ```
 
+### DB persistence wipe
+
 force end mission and wipe persistence database (reset whole mission to a fresh state -- useful when testing things related to ranks/zone progression etc)
 ```sqf
 call vn_mf_fnc_end_mission
@@ -42,6 +53,7 @@ alternatively this can be used to wipe the persistence database, but changes may
 ["CLEAR"] call para_s_fnc_profile_db;
 ["SAVE"] call para_s_fnc_profile_db;
 ```
+### map markers
 
 see map markers while in the mission, including: site markers; editor blocked areas; zone connectors etc.
 ```sqf
@@ -60,10 +72,7 @@ allMapMarkers select {
 } apply {_x setMarkerAlpha 1.0}
 ```
 
-set player to have maximum possible rank points
-```sqf
-[[player], "rank", 99999] call vn_mf_fnc_change_player_stat
-```
+### sites
 
 get a list of all the background site objects across the whole terrain (these are *not* the objects at the sites, but a special hidden simple object used to track the site's state)
 ```sqf
@@ -74,6 +83,20 @@ get a list of all the sites within 100m of the player
 ```sqf
 (missionNamespace getVariable ["sites", []]) select {_x inArea [player, 100, 100, 0, false]}
 ```
+
+force teardown of a specific site (delete the site)
+```sqf
+[_hiddenSiteObject] call vn_mf_fnc_sites_teardown_site;
+```
+
+force teardown of all the sites within 100m of the player (delete the site)
+```sqf
+(missionNamespace getVariable ["sites", []])
+    select {_x inArea [player, 100, 100, 0, false]}
+    apply {[_x] call vn_mf_fnc_sites_teardown_site}
+```
+
+# vehicle spawn points
 
 get ID numbers of all vehicle spawners waiting in respawn queue
 ```sqf
