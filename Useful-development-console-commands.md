@@ -1,3 +1,4 @@
+----
 ### misc
 
 Disable player damage
@@ -25,7 +26,7 @@ set player to have maximum possible rank points
 ```sqf
 [[player], "rank", 99999] call vn_mf_fnc_change_player_stat
 ```
-
+----
 ### zone tasks
 
 Force completion of current task for a specific zone (i.e. capture/counterattack)
@@ -53,6 +54,7 @@ alternatively this can be used to wipe the persistence database, but changes may
 ["CLEAR"] call para_s_fnc_profile_db;
 ["SAVE"] call para_s_fnc_profile_db;
 ```
+----
 ### map markers
 
 see map markers while in the mission, including: site markers; editor blocked areas; zone connectors etc.
@@ -71,7 +73,7 @@ allMapMarkers select {
     && (_x find "artillery" isEqualTo -1)
 } apply {_x setMarkerAlpha 1.0}
 ```
-
+----
 ### sites
 
 get a list of all the background site objects across the whole terrain (these are *not* the objects at the sites, but a special hidden simple object used to track the site's state)
@@ -95,8 +97,8 @@ force teardown of all the sites within 100m of the player (delete the site)
     select {_x inArea [player, 100, 100, 0, false]}
     apply {[_x] call vn_mf_fnc_sites_teardown_site}
 ```
-
-# vehicle spawn points
+----
+### vehicle spawn points
 
 get ID numbers of all vehicle spawners waiting in respawn queue
 ```sqf
