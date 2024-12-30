@@ -16,11 +16,6 @@ Reset survival stats (hunger/thirst/snakebite/dysentery)
 ["eatdrink", [1,1,"vn_prop_med_dysentery"]] call para_c_fnc_call_on_server;
 ```
 
-Get more sandbags when testing buildings
-```sqf
-for "_i" from 0 to 50 do {player addItemToBackpack "vn_prop_fort_mag"};
-```
-
 set player to have maximum possible rank points
 ```sqf
 [[player], "rank", 99999] call vn_mf_fnc_change_player_stat
@@ -99,6 +94,28 @@ para_s_ai_obj_activation_radius = 1000
 change priority radius for AI objectives (more AI spawn the closer the players get to an objective)
 ```sqf
 para_s_ai_obj_priority_radii = [300,400,500,700,para_s_ai_obj_activation_radius];
+```
+
+----
+### building
+
+Get more sandbags when testing buildings
+```sqf
+for "_i" from 0 to 50 do {player addItemToBackpack "vn_prop_fort_mag"}
+```
+
+Set a building's build state to 100% (no need to hit it with a shovel)
+```sqf
+[cursorTarget, 1] call para_s_fnc_building_add_build_progress
+```
+
+Set a building's supply level to maximum
+```sqf
+private _supplySource = cursorTarget getVariable "para_g_current_supply_source";
+private _maxCapacity = _supplySource getVariable "para_g_supply_capacity";
+_supplySource setVariable ["para_g_current_supplies", _maxCapacity, true];
+[cursorTarget, "onSuppliesChanged", [cursorTarget, _maxCapacity]] call para_g_fnc_building_fire_feature_event;
+[cursorTarget] call para_s_fnc_building_functional_update;
 ```
 
 ----
