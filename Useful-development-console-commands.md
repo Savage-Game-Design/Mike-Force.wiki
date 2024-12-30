@@ -26,6 +26,11 @@ reset player rank points
 [[player], "rank", 0] call vn_mf_fnc_change_player_stat
 ```
 
+change player team
+```sqf
+[player, "MikeForce"] call vn_mf_fnc_force_team_change
+```
+
 ----
 ### ai
 
