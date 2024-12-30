@@ -2,13 +2,13 @@ these are a collection of admin console commands i've found useful during develo
 
 some of these may be helpful for people who run their own servers too.
 
-1. [misc](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#misc)
-2. [ai](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#ai)
-3. [zone tasks](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#zone-tasks)
-4. [db persistence wipe](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#db-persistence-wipe)
-5. [map markers](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#map-markers)
-6. [sites](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#sites)
-7. [vehicle spawn points](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#vehicle-spawn-points)
+* [misc](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#misc)
+* [ai](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#ai)
+* [zone tasks](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#zone-tasks)
+* [db persistence wipe](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#db-persistence-wipe)
+* [map markers](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#map-markers)
+* [sites](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#sites)
+* [vehicle spawn points](https://github.com/Savage-Game-Design/Mike-Force/wiki/Useful-development-console-commands#vehicle-spawn-points)
 
 ----
 ### misc
