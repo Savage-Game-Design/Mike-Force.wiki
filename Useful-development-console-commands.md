@@ -46,10 +46,10 @@ alternatively this can be used to wipe the persistence database, but changes may
 see map markers while in the mission, including: site markers; editor blocked areas; zone connectors etc.
 ```sqf
 allMapMarkers apply {_x setMarkerAlpha 1.0};
+```
 
-// do not show site markers
-private _siteMarkerNamePrefixes = ["HQ", "hq", "AA", "Artillery", "artillery"];
-
+see all non-site markers in the mission
+```sqf
 allMapMarkers select {
     (_x find "HQ" isEqualTo -1)
     && (_x find "hq" isEqualTo -1)
