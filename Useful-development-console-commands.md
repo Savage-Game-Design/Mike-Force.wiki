@@ -26,6 +26,10 @@ set player to have maximum possible rank points
 [[player], "rank", 99999] call vn_mf_fnc_change_player_stat
 ```
 
+reset player rank points
+```sqf
+[[player], "rank", 0] call vn_mf_fnc_change_player_stat
+```
 
 ----
 ### ai
