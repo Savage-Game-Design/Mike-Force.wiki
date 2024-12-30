@@ -6,11 +6,6 @@ Disable player damage
 player allowDamage false
 ```
 
-Disable AI unit spawning (set AI count to zero).
-```sqf
-para_s_ai_obj_hard_ai_limit = 0;
-```
-
 Reset survival stats (hunger/thirst/snakebite/dysentery)
 ```sqf
 ["eatdrink", [1,1,"vn_prop_med_antivenom"]] call para_c_fnc_call_on_server; 
@@ -26,6 +21,73 @@ set player to have maximum possible rank points
 ```sqf
 [[player], "rank", 99999] call vn_mf_fnc_change_player_stat
 ```
+
+
+----
+### ai
+
+Disable AI unit spawning (set AI count to zero, default is 80).
+```sqf
+para_s_ai_obj_hard_ai_limit = 0;
+```
+
+Change the number of enemies that spawn per player (default is 2)
+```sqf
+para_g_enemiesPerPlayer = 8;
+```
+
+spawn a small tracker team to track the player
+```sqf
+[[player], 1, 1, east] call para_s_fnc_ai_obj_request_pursuit;
+```
+
+spawn a big tracker team to track the player
+```sqf
+[[player], 10, 1, east] call para_s_fnc_ai_obj_request_pursuit;
+```
+
+get a count of the number of active AI objectives
+```sqf
+count para_s_ai_obj_objectives
+```
+
+inspect AI objectives as an array of hash maps
+```sqf
+private _keys = [ 
+    "id", 
+    "type", 
+    "priority", 
+    "total_alive_units", 
+    "fixed_unit_count", 
+    "scaling_factor", 
+    "desired_unit_count", 
+    "squad_size", 
+    "reinforcements_factor", 
+    "reinforcements_remaining" 
+]; 
+ 
+para_s_ai_obj_objectives apply { 
+    private _obj = _x; 
+    createHashMapFromArray (_keys apply {[_x, _obj getVariable [_x, objNull]]}); 
+}
+```
+
+set up an ambush for players
+```sqf
+/// position of ambush, scaling factor (how many AI at one time), reinforcements (how many AI over time)
+[[0, 0, 0], 1, 1] call para_s_fnc_ai_obj_request_ambush
+```
+
+change main activation radius for AI objectives (spawn the AI only when players get closer to objectives)
+```sqf
+para_s_ai_obj_activation_radius = 1000
+```
+
+change priority radius for AI objectives (more AI spawn the closer the players get to an objective)
+```sqf
+para_s_ai_obj_priority_radii = [300,400,500,700,para_s_ai_obj_activation_radius];
+```
+
 ----
 ### zone tasks
 
