@@ -1,0 +1,117 @@
+Disable player damage
+```sqf
+player allowDamage false
+```
+
+Disable AI unit spawning (set AI count to zero).
+```sqf
+para_s_ai_obj_hard_ai_limit = 0;
+```
+
+Reset survival stats (hunger/thirst/snakebite/dysentery)
+```sqf
+["eatdrink", [1,1,"vn_prop_med_antivenom"]] call para_c_fnc_call_on_server; 
+["eatdrink", [1,1,"vn_prop_med_dysentery"]] call para_c_fnc_call_on_server;
+```
+
+Get more sandbags when testing buildings
+```sqf
+for "_i" from 0 to 50 do {player addItemToBackpack "vn_prop_fort_mag"};
+```
+
+Force completion of current task for a specific zone (i.e. capture/counterattack)
+```sqf
+// zone names are formatted like this 'zone_ba_ria'
+private _zoneName = "INSERT_ZONE_NAME_HERE";
+private _task = (mf_s_dir_activeZones get _zoneName) getOrDefault ["currentTask", objNull];
+[_task, 'SUCCEEDED'] call vn_mf_fnc_task_complete;
+```
+
+Force completion of current task for all active zones (i.e. capture/counterattack)
+```sqf
+{[_y get "currentTask", 'SUCCEEDED'] call vn_mf_fnc_task_complete} forEach mf_s_dir_activeZones; 
+```
+
+force end mission and wipe persistence database (reset whole mission to a fresh state -- useful when testing things related to ranks/zone progression etc)
+```sqf
+call vn_mf_fnc_end_mission
+```
+
+alternatively this can be used to wipe the persistence database, but changes may not reload until you start this mission again
+```sqf
+["CLEAR"] call para_s_fnc_profile_db;
+["SAVE"] call para_s_fnc_profile_db;
+```
+
+see map markers while in the mission, including: site markers; editor blocked areas; zone connectors etc.
+```sqf
+allMapMarkers apply {_x setMarkerAlpha 1.0};
+
+// do not show site markers
+private _siteMarkerNamePrefixes = ["HQ", "hq", "AA", "Artillery", "artillery"];
+
+allMapMarkers select {
+    (_x find "HQ" isEqualTo -1)
+    && (_x find "hq" isEqualTo -1)
+    && (_x find "AA" isEqualTo -1)
+    && (_x find "aa" isEqualTo -1)
+    && (_x find "Artillery" isEqualTo -1)
+    && (_x find "artillery" isEqualTo -1)
+} apply {_x setMarkerAlpha 1.0}
+```
+
+set player to have maximum possible rank points
+```sqf
+[[player], "rank", 99999] call vn_mf_fnc_change_player_stat
+```
+
+get a list of all the background site objects across the whole terrain (these are *not* the objects at the sites, but a special hidden simple object used to track the site's state)
+```sqf
+missionNamespace getVariable ["sites", []]
+```
+
+get a list of all the sites within 100m of the player
+```sqf
+(missionNamespace getVariable ["sites", []]) select {_x inArea [player, 100, 100, 0, false]}
+```
+
+get ID numbers of all vehicle spawners waiting in respawn queue
+```sqf
+vn_mf_spawn_points_to_respawn
+```
+
+get ID number of a vehicle spawner point where you are currently looking at the sign for that vehicle spawn point
+```sqf
+cursorTarget getVariable "veh_asset_spawnPointId"
+```
+
+get the last spawned vehicle for a vehicle spawn point
+```sqf
+private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
+(vn_mf_veh_asset_spawn_points get _spawnerID) get "lastClassSpawned"
+```
+
+get the position of the current vehicle for a vehicle spawn point
+```sqf
+private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
+getPosASL ((vn_mf_veh_asset_spawn_points get _spawnerID) get "currentVehicle")
+```
+
+get the vehicle spawn point status
+```sqf
+private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
+(vn_mf_veh_asset_spawn_points get _spawnerID) get "status"
+```
+
+get the available vehicle classes per category for a vehicle spawn point
+```sqf
+private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
+createHashMapFromArray (
+    (vn_mf_veh_asset_spawn_points get _spawnerID)
+    get "settings"
+    get "categories"
+    apply {
+       [_x get "name", _x get "vehicles" apply {_x get "classname"}]
+    }
+)
+```
