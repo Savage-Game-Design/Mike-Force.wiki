@@ -189,6 +189,12 @@ private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId";
 getPosASL ((vn_mf_veh_asset_spawn_points get _spawnerID) get "currentVehicle")
 ```
 
+delete the current vehicle for a vehicle spawn point to force a respawn
+```sqf
+private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
+deleteVehicle ((vn_mf_veh_asset_spawn_points get _spawnerID) get "currentVehicle")
+```
+
 get the vehicle spawn point status
 ```sqf
 private _spawnerID = cursorTarget getVariable "veh_asset_spawnPointId"; 
