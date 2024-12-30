@@ -41,9 +41,14 @@ spawn a small tracker team to track the player
 [[player], 1, 1, east] call para_s_fnc_ai_obj_request_pursuit;
 ```
 
-spawn a big tracker team to track the player
+spawn a big tracker team to track the player -- increases the scaling factor
 ```sqf
 [[player], 10, 1, east] call para_s_fnc_ai_obj_request_pursuit;
+```
+
+spawn a small tracker team to track the player where the objective won't die out until the player has killed a lot of AI units -- increases the reinforcements factor
+```sqf
+[[player], 1, 10, east] call para_s_fnc_ai_obj_request_pursuit;
 ```
 
 get a count of the number of active AI objectives
