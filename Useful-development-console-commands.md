@@ -1,4 +1,6 @@
-these are a collection of admin console commands i've found useful during developments. some of these may be helpful for people who run their own servers too.
+these are a collection of admin console commands i've found useful during development. 
+
+some of these may be helpful for people who run their own servers too.
 
 ----
 ### misc
