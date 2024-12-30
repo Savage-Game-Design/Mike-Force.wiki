@@ -41,7 +41,7 @@ Force completion of current task for all active zones (i.e. capture/counterattac
 ```sqf
 {[_y get "currentTask", 'SUCCEEDED'] call vn_mf_fnc_task_complete} forEach mf_s_dir_activeZones; 
 ```
-
+----
 ### DB persistence wipe
 
 force end mission and wipe persistence database (reset whole mission to a fresh state -- useful when testing things related to ranks/zone progression etc)
