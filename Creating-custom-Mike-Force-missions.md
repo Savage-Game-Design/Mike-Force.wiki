@@ -119,6 +119,30 @@ You can unpack the PBO as explained by @spoffy here https://discord.com/channels
 > 
 > You can get the most recent PBO releases here https://github.com/Savage-Game-Design/Mike-Force/releases
 
+### DJ's updated instructions
+
+1. Download [pboman3](https://github.com/winseros/pboman3/releases) (the installer zipfile)
+2. Install pboman3
+3. Subscribe to `Mike Force [MAP VARIANT]` on steam (make sure steam downloads the workshop content before doing step 4)
+  - Cam Lao Nam: https://steamcommunity.com/sharedfiles/filedetails/?id=2477873447
+  - Khe Sahn: https://steamcommunity.com/sharedfiles/filedetails/?id=2611728350
+  - The Bra: https://steamcommunity.com/sharedfiles/filedetails/?id=2834254797
+  - Altis: https://steamcommunity.com/sharedfiles/filedetails/?id=2834253540
+4. Find the appropriate folder for the workshop content in your steam library... the last 10 digit number should always be the same (the scenario's steam ID)
+  - Cam Lao Nam: `SteamLibrary\steamapps\workshop\content\107410\2477873447`
+  - Khe Sahn: `SteamLibrary\steamapps\workshop\content\107410\2611728350`
+  - The Bra: `SteamLibrary\steamapps\workshop\content\107410\2834254797`
+  - Altis: `SteamLibrary\steamapps\workshop\content\107410\2834253540`
+5. Copy the `LONGBUNCHOFNUMBERS_legacy.bin` file to your `Documents\Arma 3\MPMissions` folder
+6. Rename the file to `vn_mf_latest.map_name_goes_here.pbo`. mak sure the map name is all lowercase. make sure you actually change the file extension too. example for Cam Lao Nam: `vn_mf_latest.cam_lao_nam.pbo`
+7. Right click on the pbo file, highlight the PBO Manager context menu then select the `Unpack as "vn_mf_latest.map_name_goes_here"` option
+8. This will create a new folder in your MPMissions called `vn_mf_latest.map_name_goes_here` which should contain all the files
+
+Note -- for the 1.00.3 release there's two blank/empty files that need to be added manually (both of them are just empty files which is why they don't exist in the output)
+- `description.inc`
+- `config\subconfigs\tasks\support\acav\tasks.hpp`
+
+
 ## No_PBO zip file
 
 The v1.00.03 GitHub release assets include a `mike_force_v01_00_03_missions_no_pbo.zip` file which you should be able to download, extract the folders (right click, Extract All), then just copy the extracted folders directly into your Arma3 MP Missions folder.
