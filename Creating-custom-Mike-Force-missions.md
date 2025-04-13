@@ -206,4 +206,6 @@ Important note on the rotation of the duty officer map marker -- the duty office
 
 Relatively simple. Put down whatever object you want as an arsenal, then sync the object to the `White-listed Arsenal` module.
 
+![image](https://github.com/user-attachments/assets/5b94ffd4-bb46-4f43-9efb-664294d0066d)
+
 
