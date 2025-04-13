@@ -152,3 +152,58 @@ The v1.00.03 GitHub release assets include a `mike_force_v01_00_03_missions_no_p
 https://github.com/Savage-Game-Design/Mike-Force/releases/download/v1.00.03/mike_force_v01_00_03_missions_no_pbo.zip
 
 ![image](https://github.com/user-attachments/assets/1a160883-9121-4628-82d9-33df6288f43b)
+
+# Important EDEN Editor Mission Assets
+
+The following things need to be changed with due care and attention in the editor
+## Modules
+
+The following modules are necessary for base mission gameplay. For more information on each of the modules, refer to the modules category in the SOG PF wiki: https://wiki.sogpf.com/index.php/Category:Modules
+
+![image](https://github.com/user-attachments/assets/9b186504-a8ed-4eaf-85dc-50f49cb3c509)
+
+## Team Bases
+
+![20A05F~1](https://github.com/user-attachments/assets/2045fbc6-0abe-4891-b48a-fb7d8a85e315)
+
+### Respawns
+
+A respawn is defined by a map marker with a variable name field that matches the `mf_respawn_teamname` pattern -- example: `mf_respawn_greenhornets`
+
+![image](https://github.com/user-attachments/assets/0015f8c1-3ffe-4a96-8470-351b6ca7735f)
+
+To add additional respawns for another team, you need to add a new team class in the [`configs\subconfig\teams.hpp` file](https://github.com/Savage-Game-Design/Mike-Force/blob/development/mission/config/subconfigs/teams.hpp). Use the new class's name as the basis for a new respawn point.
+
+Example: to add a new respawn map marker with the variable name `mf_respawn_devteam`, add the following class to the end of `configs\subconfig\teams.hpp`
+```hpp
+// will inherit everything except the names from the MikeForce team
+class DevTeam: MikeForce {
+  name = "Dev Team [Admin]";
+  shortname = "Dev Team";
+};
+```
+
+### Duty Officers
+
+![image](https://github.com/user-attachments/assets/4fcb00b4-0ab7-41a1-a949-5f39c84195e4)
+
+Duty Officers are handled by a map marker following the pattern: `duty_officer_teamname`
+
+As per respawn markers, the team needs to exist in [`configs\subconfig\teams.hpp` file](https://github.com/Savage-Game-Design/Mike-Force/blob/development/mission/config/subconfigs/teams.hpp) before a new duty officer can be created for the team's base area. 
+
+Example: to add a new duty officer with the variable name `duty_officer_devteam`, add the following class to the end of `configs\subconfig\teams.hpp`
+```hpp
+// will inherit everything except the names from the MikeForce team
+class DevTeam: MikeForce {
+  name = "Dev Team [Admin]";
+  shortname = "Dev Team";
+};
+```
+
+Important note on the rotation of the duty officer map marker -- the duty officer will face in whichever direction the map marker is 'facing'. Hold Left Shift then drag the map marker to make sure it is rotating in the correct direction.
+
+### Arsenals
+
+Relatively simple. Put down whatever object you want as an arsenal, then sync the object to the `White-listed Arsenal` module.
+
+
