@@ -1,10 +1,12 @@
+# Initial Setup 
+
 The Mike Force workshop scenarios are not editable. To be able to create your own Mike Force variants you will need to follow one of the sets of instructions outlined here.
 
 - [GitHub Desktop](#github-desktop)
 - [PBO Unpacking](#pbo-unpacking)
 - [No_PBO zip file](#no_pbo-zip-file)
 
-# GitHub Desktop
+## GitHub Desktop
 
 This sets up your local/personal mission build so that
 1. You can edit the mission in the editor
@@ -88,7 +90,7 @@ You can then create a PBO from whatever you do with this personal build and load
 
 21. In the Arma3 host mission / mission select you should now see a green mission. you can edit this in the editor by click the button on the bottom right of the screen now.
 
-# Other options (not GitHub Desktop)
+## Other options (not GitHub Desktop)
 
 These set up a local/personal mission build so that
 1. You can edit the mission in the editor
@@ -98,7 +100,7 @@ You can then create a PBO from whatever you do with this personal build and load
 
 These won't be up to date with latest changes on the GitHub repository. And you will have to manually update your version with any changes Savage Game Design include in later Mike Force releases.
 
-## PBO unpacking
+### PBO unpacking
 
 You can unpack the PBO as explained by @spoffy here https://discord.com/channels/824223048940519434/840578393178767370/999301380563013725
 
@@ -119,7 +121,7 @@ You can unpack the PBO as explained by @spoffy here https://discord.com/channels
 > 
 > You can get the most recent PBO releases here https://github.com/Savage-Game-Design/Mike-Force/releases
 
-### DJ's updated instructions
+#### DJ's updated instructions
 
 1. Download [pboman3](https://github.com/winseros/pboman3/releases) (the installer zipfile)
 2. Install pboman3
@@ -143,7 +145,7 @@ Note -- for the 1.00.3 release there's two blank/empty files that need to be add
 - `config\subconfigs\tasks\support\acav\tasks.hpp`
 
 
-## No_PBO zip file
+### No_PBO zip file
 
 The v1.00.03 GitHub release assets include a `mike_force_v01_00_03_missions_no_pbo.zip` file which you should be able to download, extract the folders (right click, Extract All), then just copy the extracted folders directly into your Arma3 MP Missions folder.
 
