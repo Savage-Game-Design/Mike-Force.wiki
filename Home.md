@@ -7,4 +7,4 @@ For a *sort of* walk through of how to create your own custom mike force mission
 - [Custom MF: 1c. Setup via GitHub Release](https://github.com/Savage-Game-Design/Mike-Force/wiki/Custom-MF:-1c.-Setup-via-GitHub-Release) *
 - [Custom MF: 2. EDEN Editor Assets](https://github.com/Savage-Game-Design/Mike-Force/wiki/Custom-MF:-2.-EDEN-Editor-Assets)
 
-* only one of these needs to be done
+\* only one of these needs to be done
