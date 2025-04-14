@@ -1,5 +1,3 @@
-## GitHub Desktop
-
 This sets up your local/personal mission build so that
 1. You can edit the mission in the editor
 2. You can change config settings outside the 'server parameter' options menu
