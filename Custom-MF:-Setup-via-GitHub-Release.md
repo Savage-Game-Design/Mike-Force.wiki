@@ -6,7 +6,7 @@ You can then create a PBO from whatever you do with this personal build and load
 
 These won't be up to date with latest changes on the GitHub repository. And you will have to manually update your version with any changes Savage Game Design include in later Mike Force releases.
 
-### No_PBO zip file
+---
 
 The v1.00.03 GitHub release assets include a `mike_force_v01_00_03_missions_no_pbo.zip` file which you should be able to download, extract the folders (right click, Extract All), then just copy the extracted folders directly into your Arma3 MP Missions folder.
 
