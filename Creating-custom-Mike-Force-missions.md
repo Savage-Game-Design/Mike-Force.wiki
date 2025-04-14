@@ -214,26 +214,48 @@ Relatively simple. Put down whatever object you want as an arsenal, then sync th
 
 Teleporters are not based on the `teams.hpp` config file. Instead, they're based on the map specific [`maps\MAP_NAME\map_config\teleporters.hpp`](https://github.com/Savage-Game-Design/Mike-Force/blob/development/maps/cam_lao_nam/map_config/teleporters.hpp) configuration file. You will need to add a config class in both the `objects` and `destination` classes.
 
-Example: to add a new teleporter with the variable name `vn_mf_devteam_teleporter`, which teleports players to all the other base mission teleporters, add the following to `maps\MAP_NAME\map_config\teleporters.hpp`
+Example: to add a new teleporter with the variable name `vn_mf_devteam_teleporter`, which players can teleport to from all the other base mission teleporters, change `maps\MAP_NAME\map_config\teleporters.hpp` to match the following
 ```hpp
 class objects
 {
-    // ... other teleporter configs
-    //
-    class vn_mf_greenhornets_teleporter 
-    {
-        destinations[] = {"greenhornets_base", "mikeforce_base", "acav_base", "spiketeam_base"};
-    };
+	class vn_mf_greenhornets_teleporter 
+	{
+		destinations[] = {"mikeforce_base", "acav_base", "spiketeam_base", "devteam_base"};
+	};
+
+	class vn_mf_spiketeam_teleporter
+	{
+		destinations[] = {"mikeforce_base", "acav_base", "greenhornets_base", "devteam_base"};
+	};
+
+	class vn_mf_mikeforce_teleporter
+	{
+		destinations[] = {"spiketeam_base", "acav_base", "greenhornets_base", "devteam_base"};
+	};
+
+	class vn_mf_acav_teleporter
+	{
+		destinations[] = {"mikeforce_base", "spiketeam_base", "greenhornets_base", "devteam_base"};
+	};
+
+	class vn_mf_devteam_teleporter
+	{
+		destinations[] = {"mikeforce_base", "spiketeam_base", "acav_base", "greenhornets_base"};
+	};
 };
 
 class destinations
 {
-    class devteam_base
-    {
-        // replace image with a suitable paa file path
-        image = "\vn\ui_f_vietnam\ui\wheelmenu\img\icons\vn_ico_mf_tel_spikebase_ca.paa";
-        // map marker players will teleport to -- doesn't need to be a respawn marker
-        position_marker = "mf_respawn_devteam";
-    };
+	//
+	// ... other destination classes ...
+	//
+
+	class devteam_base
+	{
+		// can replace this with a valid path to any suitable paa image
+		image = "\vn\ui_f_vietnam\ui\wheelmenu\img\icons\vn_ico_mf_tel_spikebase_ca.paa";
+		// map marker where players are teleported to -- doesn't need to be a respawn map marker!
+		position_marker = "mf_respawn_devteam";
+	};
 };
 ```
