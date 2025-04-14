@@ -107,9 +107,10 @@ class destinations
 
 ![image](https://github.com/user-attachments/assets/4ae273d1-5497-4d5f-b4ac-37ec637b11ce)
 
-Players leave a lot of junk laying on the ground when trying on various kits and gear. Trash cans delete all `GroundWeaponHolder` within a 20 metre radius.
+Players leave a lot of junk laying on the ground when trying on various kits and gear. Trash cans can be used by players to trigger an action which deletes all `GroundWeaponHolder`s within a 20 metre radius.
 
 To make trash cans functional there must be a related `Arsenal` map marker nearby (the variable name must start with `arsenal`)
+
 ![image](https://github.com/user-attachments/assets/e72e9aa6-0415-42ba-8d3a-f86344c54012)
 
 The trashcan object itself must have a variable name following the pattern `arsenal_cleanup_N` where `N` is a number (`N` must not be greater than the number of arsenals -- can only have one trash can per arsenal).
