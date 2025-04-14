@@ -1,4 +1,4 @@
-### Creating Custom Mike Force Missions
+### Customizing Mike Force Missions
 - [Initial Setup](https://github.com/Savage-Game-Design/Mike-Force/wiki/Creating-custom-Mike-Force-missions)
 - [Important EDEN Editor Objects](https://github.com/Savage-Game-Design/Mike-Force/wiki/EDEN-Editor-Mission-Assets)
 
