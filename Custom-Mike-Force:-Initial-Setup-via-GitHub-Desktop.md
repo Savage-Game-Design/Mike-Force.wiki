@@ -81,13 +81,3 @@ You can then create a PBO from whatever you do with this personal build and load
 ![image](https://github.com/user-attachments/assets/843ef940-cbf0-484e-903b-082609a73b94)
 
 21. In the Arma3 host mission / mission select you should now see a green mission. you can edit this in the editor by click the button on the bottom right of the screen now.
-
-## Other options (not GitHub Desktop)
-
-These set up a local/personal mission build so that
-1. You can edit the mission in the editor
-2. You can change config settings outside the 'server parameter' options menu
-
-You can then create a PBO from whatever you do with this personal build and load that PBO onto server(s).
-
-These won't be up to date with latest changes on the GitHub repository. And you will have to manually update your version with any changes Savage Game Design include in later Mike Force releases.
